@@ -1,0 +1,9 @@
+blocks,status,states,constructive_upper_bound_mean,sources
+8,exact,30,25.133333333333333,"{""lama_mid"": 10, ""perturbed_lama_late"": 10, ""random_initial_walk"": 10}"
+10,exact,30,29.6,"{""lama_mid"": 10, ""perturbed_lama_late"": 10, ""random_initial_walk"": 10}"
+12,exact,25,30.36,"{""lama_mid"": 8, ""perturbed_lama_late"": 10, ""random_initial_walk"": 7}"
+12,timeout,5,80.8,"{""lama_mid"": 2, ""random_initial_walk"": 3}"
+15,exact,14,21.5,"{""lama_mid"": 3, ""perturbed_lama_late"": 10, ""random_initial_walk"": 1}"
+15,timeout,16,69.625,"{""lama_mid"": 7, ""random_initial_walk"": 9}"
+17,exact,15,27.933333333333334,"{""lama_mid"": 2, ""perturbed_lama_late"": 10, ""random_initial_walk"": 3}"
+17,timeout,15,79.26666666666667,"{""lama_mid"": 8, ""random_initial_walk"": 7}"

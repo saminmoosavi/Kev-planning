@@ -1,0 +1,7 @@
+Error reading task
+Context:
+  [line 325] operator section
+  -> [line 952] parsing definition of operator 'stack b6 b7'
+  -> [line 959] magic value
+Expected magic line 'end_operator', got 'e'.
+Usage error occurred.

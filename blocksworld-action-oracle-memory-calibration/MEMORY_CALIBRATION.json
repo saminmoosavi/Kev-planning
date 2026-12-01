@@ -1,0 +1,4 @@
+{
+  "final_results": false,
+  "reason": "LP/heuristic results valid; ru_maxrss included pre-exec parent high-water mark. Final run uses current-address-space VmHWM."
+}

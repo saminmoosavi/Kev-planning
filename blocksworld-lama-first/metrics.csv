@@ -1,0 +1,6 @@
+blocks,problems,attempted,solved,success_rate,plan_length_min,plan_length_mean,plan_length_max,planning_runtime_mean_s,planning_runtime_max_s,mean_sampled_peak_process_tree_rss_mib,peak_sampled_process_tree_rss_mib,mean_fd_reported_memory_mib,peak_fd_reported_memory_mib,timeouts,memory_failures,other_failures,known_optimal_comparisons,matches_known_optimum,absolute_gap_mean,absolute_gap_max,relative_gap_percent_mean,relative_gap_percent_max,unknown_optimum_upper_bounds
+8,10,10,10,1.0,14,26,36,0.1436,0.1492,31.749609375,40.4140625,10.61328125,10.61328125,0,0,0,10,2,5.4,16,25.57187257187257,80.0,0
+10,10,10,10,1.0,18,35.6,72,0.14667,0.1521,31.367578125,35.78125,10.743359375,10.75390625,0,0,0,10,1,12,48,50.125371360665476,200.0,0
+12,10,10,10,1.0,24,52.2,86,0.14998,0.1567,34.408203125,40.96875,10.891015625,10.89453125,0,0,0,10,2,21.8,56,69.90674603174604,186.66666666666666,0
+15,10,10,10,1.0,46,70.2,96,0.18101,0.2343,38.22578125,42.76171875,11.1671875,11.26171875,0,0,0,3,0,15.333333333333334,18,44.11764705882353,50.0,7
+17,10,10,10,1.0,44,83.4,138,0.18813,0.2016,39.77109375,43.578125,11.44375,11.5859375,0,0,0,2,0,12,12,30.789473684210527,31.57894736842105,8

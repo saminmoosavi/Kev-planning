@@ -1,0 +1,1 @@
+{"actions": ["unstack b3 b0", "put-down b3", "pick-up b0", "stack b0 b3", "pick-up b1", "stack b1 b0", "unstack b2 b5", "put-down b2"], "cost": 8, "problem_id": "bw-c399a062fbc208ea6789"}

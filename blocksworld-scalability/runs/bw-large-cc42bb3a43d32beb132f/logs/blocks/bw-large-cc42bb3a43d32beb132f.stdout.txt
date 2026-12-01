@@ -1,0 +1,161 @@
+INFO     planner time limit: 300s
+INFO     planner memory limit: 8192 MB
+
+INFO     Running translator.
+INFO     translator stdin: None
+INFO     translator time limit: 299s
+INFO     translator memory limit: 8192 MB
+INFO     translator command line string: /usr/bin/python3 -m translate /home/samin/Kev-planning/blocksworld-scalability/domain.pddl /home/samin/Kev-planning/blocksworld-scalability/problems/bw-large-cc42bb3a43d32beb132f.pddl --sas-file output.sas
+Parsing...
+Parsing: [0.000s CPU, 0.002s wall-clock]
+Normalizing task... [0.000s CPU, 0.000s wall-clock]
+Instantiating...
+Generating Datalog program... [0.000s CPU, 0.000s wall-clock]
+Normalizing Datalog program...
+Normalizing Datalog program: [0.000s CPU, 0.002s wall-clock]
+Preparing model... [0.010s CPU, 0.000s wall-clock]
+Generated 21 rules.
+Computing model... [0.000s CPU, 0.004s wall-clock]
+797 relevant atoms
+525 auxiliary atoms
+1322 final queue length
+2254 total queue pushes
+Completing instantiation... [0.000s CPU, 0.006s wall-clock]
+Instantiating: [0.020s CPU, 0.012s wall-clock]
+Computing fact groups...
+Finding invariants...
+10 initial candidates
+Finding invariants: [0.000s CPU, 0.001s wall-clock]
+Checking invariant weight... [0.000s CPU, 0.000s wall-clock]
+Instantiating groups... [0.000s CPU, 0.000s wall-clock]
+Collecting mutex groups... [0.000s CPU, 0.000s wall-clock]
+Choosing groups...
+16 uncovered facts
+Choosing groups: [0.000s CPU, 0.000s wall-clock]
+Building translation key... [0.000s CPU, 0.000s wall-clock]
+Computing fact groups: [0.000s CPU, 0.002s wall-clock]
+Building STRIPS to SAS dictionary... [0.000s CPU, 0.000s wall-clock]
+Building dictionary for full mutex groups... [0.000s CPU, 0.000s wall-clock]
+Building mutex information...
+Building mutex information: [0.000s CPU, 0.000s wall-clock]
+Translating task...
+Processing axioms...
+Simplifying axioms... [0.000s CPU, 0.000s wall-clock]
+Translator axioms removed by simplifying: 0
+Processing axioms: [0.000s CPU, 0.000s wall-clock]
+Translating task: [0.010s CPU, 0.009s wall-clock]
+660 effect conditions simplified
+0 implied preconditions added
+Detecting unreachable propositions...
+0 operators removed
+0 axioms removed
+30 propositions removed
+Detecting unreachable propositions: [0.000s CPU, 0.004s wall-clock]
+Reordering and filtering variables...
+31 of 31 variables necessary.
+16 of 31 mutex groups necessary.
+450 of 450 operators necessary.
+0 of 0 axiom rules necessary.
+Reordering and filtering variables: [0.000s CPU, 0.003s wall-clock]
+Translator variables: 31
+Translator derived variables: 0
+Translator facts: 272
+Translator goal facts: 19
+Translator mutex groups: 16
+Translator total mutex groups size: 256
+Translator operators: 450
+Translator axioms: 0
+Translator task size: 3908
+Translator peak memory: 34112 KB
+Writing output... [0.010s CPU, 0.003s wall-clock]
+Done! [0.040s CPU, 0.035s wall-clock]
+translate exit code: 0
+
+INFO     Running search (release).
+INFO     search stdin: output.sas
+INFO     search time limit: 299s
+INFO     search memory limit: 8192 MB
+INFO     search command line string: /home/samin/autonomy_stack_ros_humble/fast_downward/builds/release/bin/downward --search 'astar(lmcut())' --internal-plan-file /home/samin/Kev-planning/blocksworld-scalability/runs/bw-large-cc42bb3a43d32beb132f/logs/blocks/bw-large-cc42bb3a43d32beb132f.sas_plan < output.sas
+[t=0.000000s, 10340 KB] Search code revision: b9fba250f
+[t=0.000000s, 10340 KB] reading input...
+[t=0.001999s, 10604 KB] done reading input!
+[t=0.003000s, 11132 KB] Initializing landmark cut heuristic...
+[t=0.003000s, 11132 KB] Building successor generator... done!
+[t=0.003000s, 11132 KB] peak memory difference for successor generator creation: 0 KB
+[t=0.003000s, 11132 KB] time for successor generation creation: 0.000000s
+[t=0.003000s, 11132 KB] Variables: 31
+[t=0.003000s, 11132 KB] FactPairs: 272
+[t=0.003000s, 11132 KB] Bytes per state: 12
+[t=0.003000s, 11132 KB] Conducting best first search with reopening closed nodes, (real) bound = 2147483647
+[t=0.004008s, 11132 KB] New best heuristic value for lmcut: 28
+[t=0.004008s, 11132 KB] g=0, 1 evaluated, 0 expanded
+[t=0.004008s, 11132 KB] f = 28, 1 evaluated, 0 expanded
+[t=0.004008s, 11132 KB] Initial heuristic value for lmcut: 28
+[t=0.004008s, 11132 KB] pruning method: none
+[t=0.004008s, 11132 KB] New best heuristic value for lmcut: 27
+[t=0.004008s, 11132 KB] g=1, 2 evaluated, 1 expanded
+[t=0.004008s, 11132 KB] f = 29, 5 evaluated, 2 expanded
+[t=0.004008s, 11132 KB] New best heuristic value for lmcut: 26
+[t=0.004008s, 11132 KB] g=3, 6 evaluated, 3 expanded
+[t=0.004990s, 11132 KB] New best heuristic value for lmcut: 25
+[t=0.004990s, 11132 KB] g=4, 8 evaluated, 4 expanded
+[t=0.004990s, 11132 KB] f = 30, 13 evaluated, 7 expanded
+[t=0.007990s, 11132 KB] f = 31, 32 evaluated, 16 expanded
+[t=0.010990s, 11132 KB] f = 32, 59 evaluated, 27 expanded
+[t=0.019990s, 11132 KB] New best heuristic value for lmcut: 24
+[t=0.019990s, 11132 KB] g=8, 131 evaluated, 58 expanded
+[t=0.021989s, 11132 KB] f = 33, 142 evaluated, 62 expanded
+[t=0.034990s, 11132 KB] f = 34, 246 evaluated, 109 expanded
+[t=0.078984s, 11132 KB] f = 35, 569 evaluated, 244 expanded
+[t=0.078984s, 11132 KB] New best heuristic value for lmcut: 23
+[t=0.078984s, 11132 KB] g=12, 573 evaluated, 246 expanded
+[t=0.079984s, 11132 KB] New best heuristic value for lmcut: 22
+[t=0.079984s, 11132 KB] g=13, 579 evaluated, 247 expanded
+[t=0.175982s, 11264 KB] f = 36, 1265 evaluated, 508 expanded
+[t=0.454953s, 11264 KB] f = 37, 3309 evaluated, 1288 expanded
+[t=0.456953s, 11264 KB] New best heuristic value for lmcut: 21
+[t=0.456953s, 11264 KB] g=16, 3321 evaluated, 1293 expanded
+[t=0.459952s, 11264 KB] New best heuristic value for lmcut: 20
+[t=0.459952s, 11264 KB] g=17, 3345 evaluated, 1302 expanded
+[t=0.459952s, 11264 KB] New best heuristic value for lmcut: 19
+[t=0.459952s, 11264 KB] g=18, 3347 evaluated, 1303 expanded
+[t=0.478952s, 11264 KB] New best heuristic value for lmcut: 18
+[t=0.479952s, 11264 KB] g=19, 3504 evaluated, 1352 expanded
+[t=0.922934s, 11456 KB] f = 38, 6734 evaluated, 2577 expanded
+[t=0.922934s, 11456 KB] New best heuristic value for lmcut: 17
+[t=0.922934s, 11456 KB] g=21, 6735 evaluated, 2578 expanded
+[t=2.573858s, 12116 KB] f = 39, 18931 evaluated, 7075 expanded
+[t=6.009560s, 13168 KB] f = 40, 44469 evaluated, 16000 expanded
+[t=17.518800s, 17996 KB] f = 41, 131067 evaluated, 45983 expanded
+[t=17.519799s, 17996 KB] New best heuristic value for lmcut: 16
+[t=17.519799s, 17996 KB] g=25, 131069 evaluated, 45986 expanded
+[t=17.532798s, 17996 KB] New best heuristic value for lmcut: 15
+[t=17.532798s, 17996 KB] g=26, 131205 evaluated, 46022 expanded
+[t=17.532798s, 17996 KB] New best heuristic value for lmcut: 14
+[t=17.532798s, 17996 KB] g=27, 131210 evaluated, 46023 expanded
+[t=17.533799s, 17996 KB] New best heuristic value for lmcut: 13
+[t=17.534799s, 17996 KB] g=28, 131223 evaluated, 46025 expanded
+[t=17.534799s, 17996 KB] New best heuristic value for lmcut: 12
+[t=17.534799s, 17996 KB] g=29, 131228 evaluated, 46026 expanded
+[t=17.534799s, 17996 KB] New best heuristic value for lmcut: 11
+[t=17.534799s, 17996 KB] g=30, 131234 evaluated, 46027 expanded
+[t=17.535799s, 17996 KB] New best heuristic value for lmcut: 10
+[t=17.535799s, 17996 KB] g=31, 131241 evaluated, 46028 expanded
+[t=17.536798s, 17996 KB] New best heuristic value for lmcut: 9
+[t=17.536798s, 17996 KB] g=32, 131252 evaluated, 46030 expanded
+[t=17.536798s, 17996 KB] New best heuristic value for lmcut: 8
+[t=17.536798s, 17996 KB] g=33, 131259 evaluated, 46031 expanded
+[t=41.725383s, 26076 KB] f = 42, 314478 evaluated, 107327 expanded
+[t=41.725383s, 26076 KB] New best heuristic value for lmcut: 7
+[t=41.725383s, 26076 KB] g=35, 314482 evaluated, 107328 expanded
+[t=124.393880s, 65204 KB] f = 43, 950030 evaluated, 313858 expanded, 2 reopened
+[t=124.393880s, 65204 KB] New best heuristic value for lmcut: 6
+[t=124.393880s, 65204 KB] g=37, 950037 evaluated, 313860 expanded, 2 reopened
+Peak memory: 127452 KB
+caught signal 24 -- exiting
+Time limit has been reached.
+Remove intermediate file output.sas
+search exit code: 23
+
+Driver aborting after search
+INFO     Planner time: 299.10s

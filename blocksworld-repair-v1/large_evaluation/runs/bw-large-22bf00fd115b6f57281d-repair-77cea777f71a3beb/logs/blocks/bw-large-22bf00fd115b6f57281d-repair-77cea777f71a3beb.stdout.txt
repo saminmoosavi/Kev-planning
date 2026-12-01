@@ -1,0 +1,126 @@
+INFO     planner time limit: 30s
+INFO     planner memory limit: 8192 MB
+
+INFO     Running translator.
+INFO     translator stdin: None
+INFO     translator time limit: 29s
+INFO     translator memory limit: 8192 MB
+INFO     translator command line string: /home/samin/Kev-planning/.venv-oracle/bin/python -m translate /home/samin/Kev-planning/blocksworld-repair-v1/large_evaluation/domain.pddl /home/samin/Kev-planning/blocksworld-repair-v1/large_evaluation/tasks/bw-large-22bf00fd115b6f57281d-repair-77cea777f71a3beb.pddl --sas-file output.sas
+Parsing...
+Parsing: [0.010s CPU, 0.001s wall-clock]
+Normalizing task... [0.000s CPU, 0.000s wall-clock]
+Instantiating...
+Generating Datalog program... [0.000s CPU, 0.000s wall-clock]
+Normalizing Datalog program...
+Normalizing Datalog program: [0.000s CPU, 0.001s wall-clock]
+Preparing model... [0.000s CPU, 0.000s wall-clock]
+Generated 21 rules.
+Computing model... [0.000s CPU, 0.005s wall-clock]
+797 relevant atoms
+525 auxiliary atoms
+1322 final queue length
+2257 total queue pushes
+Completing instantiation... [0.010s CPU, 0.005s wall-clock]
+Instantiating: [0.010s CPU, 0.012s wall-clock]
+Computing fact groups...
+Finding invariants...
+10 initial candidates
+Finding invariants: [0.000s CPU, 0.001s wall-clock]
+Checking invariant weight... [0.000s CPU, 0.000s wall-clock]
+Instantiating groups... [0.000s CPU, 0.000s wall-clock]
+Collecting mutex groups... [0.000s CPU, 0.000s wall-clock]
+Choosing groups...
+16 uncovered facts
+Choosing groups: [0.000s CPU, 0.000s wall-clock]
+Building translation key... [0.000s CPU, 0.000s wall-clock]
+Computing fact groups: [0.000s CPU, 0.002s wall-clock]
+Building STRIPS to SAS dictionary... [0.000s CPU, 0.000s wall-clock]
+Building dictionary for full mutex groups... [0.000s CPU, 0.000s wall-clock]
+Building mutex information...
+Building mutex information: [0.000s CPU, 0.000s wall-clock]
+Translating task...
+Processing axioms...
+Simplifying axioms... [0.000s CPU, 0.000s wall-clock]
+Translator axioms removed by simplifying: 0
+Processing axioms: [0.000s CPU, 0.000s wall-clock]
+Translating task: [0.010s CPU, 0.008s wall-clock]
+660 effect conditions simplified
+0 implied preconditions added
+Detecting unreachable propositions...
+0 operators removed
+0 axioms removed
+30 propositions removed
+Detecting unreachable propositions: [0.000s CPU, 0.005s wall-clock]
+Reordering and filtering variables...
+31 of 31 variables necessary.
+16 of 31 mutex groups necessary.
+450 of 450 operators necessary.
+0 of 0 axiom rules necessary.
+Reordering and filtering variables: [0.010s CPU, 0.002s wall-clock]
+Translator variables: 31
+Translator derived variables: 0
+Translator facts: 272
+Translator goal facts: 18
+Translator mutex groups: 16
+Translator total mutex groups size: 256
+Translator operators: 450
+Translator axioms: 0
+Translator task size: 3907
+Translator peak memory: 32556 KB
+Writing output... [0.000s CPU, 0.002s wall-clock]
+Done! [0.040s CPU, 0.033s wall-clock]
+translate exit code: 0
+
+INFO     Running search (release).
+INFO     search stdin: output.sas
+INFO     search time limit: 29s
+INFO     search memory limit: 8192 MB
+INFO     search command line string: /home/samin/autonomy_stack_ros_humble/fast_downward/builds/release/bin/downward --search 'astar(lmcut())' --internal-plan-file /home/samin/Kev-planning/blocksworld-repair-v1/large_evaluation/runs/bw-large-22bf00fd115b6f57281d-repair-77cea777f71a3beb/logs/blocks/bw-large-22bf00fd115b6f57281d-repair-77cea777f71a3beb.sas_plan < output.sas
+[t=0.000000s, 10340 KB] Search code revision: b9fba250f
+[t=0.000999s, 10340 KB] reading input...
+[t=0.001999s, 10604 KB] done reading input!
+[t=0.002999s, 11132 KB] Initializing landmark cut heuristic...
+[t=0.002999s, 11132 KB] Building successor generator... done!
+[t=0.004004s, 11132 KB] peak memory difference for successor generator creation: 0 KB
+[t=0.004004s, 11132 KB] time for successor generation creation: 0.001005s
+[t=0.004004s, 11132 KB] Variables: 31
+[t=0.004004s, 11132 KB] FactPairs: 272
+[t=0.004004s, 11132 KB] Bytes per state: 12
+[t=0.004004s, 11132 KB] Conducting best first search with reopening closed nodes, (real) bound = 2147483647
+[t=0.004004s, 11132 KB] New best heuristic value for lmcut: 13
+[t=0.004004s, 11132 KB] g=0, 1 evaluated, 0 expanded
+[t=0.004004s, 11132 KB] f = 13, 1 evaluated, 0 expanded
+[t=0.004004s, 11132 KB] Initial heuristic value for lmcut: 13
+[t=0.004004s, 11132 KB] pruning method: none
+[t=0.004004s, 11132 KB] New best heuristic value for lmcut: 12
+[t=0.004004s, 11132 KB] g=1, 5 evaluated, 1 expanded
+[t=0.004993s, 11132 KB] f = 14, 10 evaluated, 2 expanded
+[t=0.005992s, 11132 KB] f = 15, 23 evaluated, 5 expanded
+[t=0.006992s, 11132 KB] f = 16, 45 evaluated, 11 expanded
+[t=0.010992s, 11132 KB] New best heuristic value for lmcut: 11
+[t=0.010992s, 11132 KB] g=5, 87 evaluated, 23 expanded
+[t=0.010992s, 11132 KB] New best heuristic value for lmcut: 10
+[t=0.010992s, 11132 KB] g=6, 90 evaluated, 24 expanded
+[t=0.011992s, 11132 KB] New best heuristic value for lmcut: 9
+[t=0.011992s, 11132 KB] g=7, 95 evaluated, 25 expanded
+[t=0.011992s, 11132 KB] New best heuristic value for lmcut: 8
+[t=0.011992s, 11132 KB] g=8, 98 evaluated, 26 expanded
+[t=0.017992s, 11132 KB] f = 17, 174 evaluated, 50 expanded
+[t=0.031993s, 11132 KB] f = 18, 344 evaluated, 102 expanded
+[t=0.059986s, 11264 KB] f = 19, 692 evaluated, 233 expanded
+[t=0.129984s, 11264 KB] f = 20, 1490 evaluated, 510 expanded
+[t=0.280972s, 11264 KB] f = 21, 3136 evaluated, 1081 expanded
+[t=0.534950s, 11440 KB] f = 22, 5801 evaluated, 2096 expanded
+[t=1.133815s, 11704 KB] f = 23, 12033 evaluated, 4430 expanded
+[t=2.238753s, 12228 KB] f = 24, 23579 evaluated, 8556 expanded
+[t=4.364669s, 13288 KB] f = 25, 45296 evaluated, 16873 expanded
+[t=8.814042s, 15260 KB] f = 26, 90365 evaluated, 33632 expanded
+[t=17.748887s, 19352 KB] f = 27, 179303 evaluated, 66150 expanded
+Peak memory: 25144 KB
+caught signal 24 -- exiting
+Time limit has been reached.
+Remove intermediate file output.sas
+search exit code: 23
+
+Driver aborting after search
+INFO     Planner time: 29.11s

@@ -1,0 +1,5 @@
+{
+  "valid": false,
+  "included_in_final_results": false,
+  "reason": "Interrupted preliminary run had shared output.sas files across workers and faulty memory-failure classification. Use blocksworld-scalability instead."
+}

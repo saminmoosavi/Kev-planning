@@ -1,0 +1,1 @@
+{"added_states": 0, "counts": {"high_detour": 4, "high_remaining": 10, "off_any": 20, "regressed": 4}, "original_states": 22, "targets": {"high_detour": 4, "high_remaining": 8, "off_any": 16, "regressed": 4}, "unmet_targets": {}}

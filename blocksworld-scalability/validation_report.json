@@ -1,0 +1,1 @@
+{"attempted": 50, "generated": 50, "splits": {"test": 4, "train": 26, "validation": 5}, "state_space_enumerated": false, "valid": true, "verified_labels": 963, "verified_problems": 35}

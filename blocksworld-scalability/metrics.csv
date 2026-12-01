@@ -1,0 +1,6 @@
+blocks,attempted,generated,grounded_predicates,labels,memory_failures,other_failures,peak_fd_reported_memory_mib,peak_sampled_process_tree_rss_mib,plan_length_max,plan_length_mean,plan_length_min,planning_runtime_max_s,planning_runtime_mean_s,solved,success_rate,timeouts
+8,10,10,81,216,0,0,10.91796875,40.82421875,26,20.6,14,0.3335,0.17586000000000002,10,1.0,0
+10,10,10,121,246,0,0,12.5625,41.390625,34,23.6,18,2.1471,0.52344,10,1.0,0
+12,10,10,169,314,0,0,144.109375,155.34375,42,30.4,18,233.6011,33.62276,10,1.0,0
+15,10,10,256,107,0,0,130.4296875,141.82421875,36,34.666666666666664,34,299.1623,225.55264,3,0.3,7
+17,10,10,324,80,0,0,123.1484375,134.5703125,40,39,38,299.1692,245.68227,2,0.2,8

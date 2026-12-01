@@ -1,0 +1,5 @@
+blocks,components,largest_component,smallest_complete_goal_component,lossless_200_25_25_with_both_goal_types_possible,state_removal_needed_for_requested_size_and_goal_type_balance
+3,21,81,25,False,True
+4,41,67,14,True,False
+5,57,50,13,True,False
+6,87,38,3,True,False

@@ -1,0 +1,1 @@
+{"actions": ["unstack b4 b8", "stack b4 b7", "unstack b4 b7", "put-down b4", "pick-up b9", "put-down b9", "pick-up b4", "stack b4 b2", "pick-up b9", "stack b9 b4", "pick-up b7", "stack b7 b9"], "cost": 12, "cost_status": "verified_upper_bound_not_exact_label", "state_id": "bw-large-58b814a11097c5f7e82b-repair-f1eb8eaba2308329"}

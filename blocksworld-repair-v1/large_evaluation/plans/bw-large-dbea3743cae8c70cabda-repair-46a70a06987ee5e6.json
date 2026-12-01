@@ -1,0 +1,1 @@
+{"actions": ["put-down b2", "unstack b7 b11", "put-down b7", "pick-up b11", "stack b11 b2", "unstack b0 b6", "stack b0 b7", "pick-up b8", "stack b8 b11"], "cost": 9, "proof": "Fast Downward astar(lmcut()), successful exit, replayed unit-cost certificate", "state_id": "bw-large-dbea3743cae8c70cabda-repair-46a70a06987ee5e6"}

@@ -1,0 +1,2 @@
+# For CPU-only PyTorch, install torch from https://download.pytorch.org/whl/cpu.
+torch>=2.2,<3

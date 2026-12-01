@@ -1,0 +1,1 @@
+{"exact_labels": 963, "finite_gradient_checks": 35, "goal_zero_guaranteed_problems": 35, "grounded_action_constraints_verified": 8666, "larger_complete_state_space_enumerated": false, "legacy_protected_files_unchanged": 35, "problems": 35, "protected_files_unchanged": 344, "sampled_transitions_verified": 5295, "small_regression_problems": 16, "valid": true}

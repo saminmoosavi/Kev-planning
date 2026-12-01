@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+pilot*/
+dataset*/
+.venv-oracle/
+oracle-results*/
+constraint-results*/
+conservative-oracle-results*/
+conservative-oracle-pilot*/
+sokoban-pilot/
+sokoban-1000/
+sokoban-fallback-check/
+sokoban-oracle-pilot*/
+sokoban-oracle-results/
+pairwise-oracle-*/
