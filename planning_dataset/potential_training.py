@@ -111,11 +111,13 @@ class MockPotentialModel(nn.Module):
 
 
 class KevPotentialModel(nn.Module):
-    def __init__(self, checkpoint, device='cuda', checkpointing=True):
+    def __init__(self, checkpoint, device='cuda', checkpointing=True, max_state=2048):
         super().__init__()
         from kev.checkpoint import Checkpoint
-        from kev.model import DecisionModel, load_tokenizer
+        from kev.model import DecisionModel, load_tokenizer, training_context
         from peft import PeftModel
+        context = training_context(max_state)
+        self.encode_limits = {k: context[k] for k in ('max_state', 'max_branch')}
         ck = Checkpoint(checkpoint)
         if ck.full:
             raise ValueError('Continued LoRA training requires an adapter checkpoint')
@@ -140,7 +142,7 @@ class KevPotentialModel(nn.Module):
             rec = {'state': r['domain_pddl'] + '\n' + r['problem_pddl'] + '\nGrounded predicates:\n' + '\n'.join(problem.predicates),
                    'questions': [{'instr': f'Choose the signed planning potential weight for ({p}).',
                                   'options': [f'Potential weight {v:g}' for v in LEVELS], 'label': 0} for p in problem.predicates]}
-            self.encodings[key] = self.kev.encode(self.tokenizer, rec, strict=True)
+            self.encodings[key] = self.kev.encode(self.tokenizer, rec, strict=True, **self.encode_limits)
         return self.encodings[key]
 
     def forward(self, problem):

@@ -14,7 +14,8 @@
     "auxiliary_loss_weight": 0.1,
     "gradient_clip": 1.0,
     "patience": 3,
-    "seed": 0
+    "seed": 0,
+    "max_state": 2048
   },
   "wandb": {
     "enabled": false

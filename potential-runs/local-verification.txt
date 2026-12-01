@@ -10,7 +10,7 @@ test_state_duplication_does_not_reweight_problems (test_potential_training.Poten
 test_trainer_best_selection_early_stop_and_resume (test_potential_training.PotentialTrainingTests.test_trainer_best_selection_early_stop_and_resume) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 4.969s
+Ran 10 tests in 4.088s
 
 OK
 test_block_effects_are_exact_without_enumeration (test_constraints.ConstraintTests.test_block_effects_are_exact_without_enumeration) ... ok
@@ -23,6 +23,6 @@ test_ragged_batch_and_shared_state_batch (test_constraints.ConstraintTests.test_
 test_signed_normalization_mse_gradient (test_constraints.ConstraintTests.test_signed_normalization_mse_gradient) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.341s
+Ran 8 tests in 0.216s
 
 OK

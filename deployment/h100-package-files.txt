@@ -21,3 +21,5 @@ configs/potential/integration.yaml
 configs/potential/mock.yaml
 configs/potential/overfit.yaml
 configs/potential/pilot.yaml
+experiments/prepare_overfit_resume.py
+potential-runs/overfit-update-verification.txt

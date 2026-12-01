@@ -24,7 +24,7 @@ def main():
         c = yaml.safe_load(text)
     assert torch.cuda.is_available(), 'Run on the H100 server'
     torch.manual_seed(c['train'].get('seed', 0))
-    model = KevPotentialModel(c['init_from'], 'cuda', c['train']['checkpointing']).train()
+    model = KevPotentialModel(c['init_from'], 'cuda', c['train']['checkpointing'], max_state=c['train'].get('max_state', 2048)).train()
     problem = load_split(c['data'], 'train')[0]
     named = {n: p for n, p in model.named_parameters() if p.requires_grad}
     assert any('lora_' in n for n in named), 'No trainable LoRA'
