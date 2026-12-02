@@ -1,0 +1,11 @@
+test_box_view_preserves_layer_and_enforces_pointer_range (test_oracle_overfit.OverfitOracleTests.test_box_view_preserves_layer_and_enforces_pointer_range) ... ok
+test_explicit_server_ids_match_and_reject_mismatch (test_oracle_overfit.OverfitOracleTests.test_explicit_server_ids_match_and_reject_mismatch) ... ok
+test_metrics_match_training_loss_and_macro_aggregation (test_oracle_overfit.OverfitOracleTests.test_metrics_match_training_loss_and_macro_aggregation) ... ok
+test_partial_goal_certificate_uses_actual_conservative_bound (test_oracle_overfit.OverfitOracleTests.test_partial_goal_certificate_uses_actual_conservative_bound) ... ok
+test_raw_and_clipped_objectives_are_not_interchangeable (test_oracle_overfit.OverfitOracleTests.test_raw_and_clipped_objectives_are_not_interchangeable) ... ok
+test_selection_exact_labels_and_no_checkpoint_loading (test_oracle_overfit.OverfitOracleTests.test_selection_exact_labels_and_no_checkpoint_loading) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.532s
+
+OK

@@ -1,0 +1,33 @@
+test_box_view_preserves_layer_and_enforces_pointer_range (test_oracle_overfit.OverfitOracleTests.test_box_view_preserves_layer_and_enforces_pointer_range) ... ok
+test_explicit_server_ids_match_and_reject_mismatch (test_oracle_overfit.OverfitOracleTests.test_explicit_server_ids_match_and_reject_mismatch) ... ok
+test_metrics_match_training_loss_and_macro_aggregation (test_oracle_overfit.OverfitOracleTests.test_metrics_match_training_loss_and_macro_aggregation) ... ok
+test_partial_goal_certificate_uses_actual_conservative_bound (test_oracle_overfit.OverfitOracleTests.test_partial_goal_certificate_uses_actual_conservative_bound) ... ok
+test_raw_and_clipped_objectives_are_not_interchangeable (test_oracle_overfit.OverfitOracleTests.test_raw_and_clipped_objectives_are_not_interchangeable) ... ok
+test_selection_exact_labels_and_no_checkpoint_loading (test_oracle_overfit.OverfitOracleTests.test_selection_exact_labels_and_no_checkpoint_loading) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.598s
+
+OK
+test_fixed_action_known_objective (test_action_oracle.ActionOracleTests.test_fixed_action_known_objective) ... ok
+test_negative_unknown_goal_weights_are_included (test_action_oracle.ActionOracleTests.test_negative_unknown_goal_weights_are_included) ... ok
+test_uncertain_add_and_delete_are_bounded_for_all_applicable_states (test_action_oracle.ActionOracleTests.test_uncertain_add_and_delete_are_bounded_for_all_applicable_states) ... ok
+test_existing_eight_block_worker_never_calls_graph_or_bfs (test_action_oracle.LargeNoEnumerationTests.test_existing_eight_block_worker_never_calls_graph_or_bfs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.047s
+
+OK
+test_block_effects_are_exact_without_enumeration (test_constraints.ConstraintTests.test_block_effects_are_exact_without_enumeration) ... ok
+test_complete_block_goal_bound_and_dtype (test_constraints.ConstraintTests.test_complete_block_goal_bound_and_dtype) ... ok
+test_general_strips_redundant_effects (test_constraints.ConstraintTests.test_general_strips_redundant_effects) ... ok
+test_gradcheck_all_operations (test_constraints.ConstraintTests.test_gradcheck_all_operations) ... ok
+test_invalid_inputs_and_empty_actions (test_constraints.ConstraintTests.test_invalid_inputs_and_empty_actions) ... ok
+test_partial_goal_conservative_negative_unknown (test_constraints.ConstraintTests.test_partial_goal_conservative_negative_unknown) ... ok
+test_ragged_batch_and_shared_state_batch (test_constraints.ConstraintTests.test_ragged_batch_and_shared_state_batch) ... ok
+test_signed_normalization_mse_gradient (test_constraints.ConstraintTests.test_signed_normalization_mse_gradient) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.205s
+
+OK

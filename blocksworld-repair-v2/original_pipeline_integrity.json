@@ -1,0 +1,7 @@
+{
+  "existing_files_checked": 8434,
+  "existing_files_unchanged": true,
+  "changed_or_deleted": [],
+  "baseline": "potential-runs/direct-logit-optimization/protected_files_before.json",
+  "new_v2_files_not_in_baseline": true
+}

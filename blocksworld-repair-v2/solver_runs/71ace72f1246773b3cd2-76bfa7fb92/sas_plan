@@ -1,0 +1,5 @@
+(unstack b0 b1)
+(put-down b0)
+(unstack b1 b8)
+(put-down b1)
+; cost = 4 (unit cost)

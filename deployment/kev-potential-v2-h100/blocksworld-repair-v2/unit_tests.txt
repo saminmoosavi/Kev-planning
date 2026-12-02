@@ -1,0 +1,21 @@
+test_completed_problem_resumes_without_solver (test_blocksworld_repair_v2.RepairV2Tests.test_completed_problem_resumes_without_solver) ... ok
+test_distance_lower_bound_is_sound_on_small_graph (test_blocksworld_repair_v2.RepairV2Tests.test_distance_lower_bound_is_sound_on_small_graph) ... ok
+test_private_four_gpu_adapter_leaves_original_loader_unchanged (test_blocksworld_repair_v2.RepairV2Tests.test_private_four_gpu_adapter_leaves_original_loader_unchanged) ... ok
+test_renaming_and_logical_goal_equivalence_isolation (test_blocksworld_repair_v2.RepairV2Tests.test_renaming_and_logical_goal_equivalence_isolation) ... /home/samin/Kev-planning/.venv-oracle/lib/python3.13/site-packages/networkx/utils/backends.py:551: UserWarning: The hashes produced for directed graphs changed in version v3.5 due to a bugfix to track in and out edges separately (see documentation).
+  return self.orig_func(*args, **kwargs)
+ok
+test_semantic_closure_matches_small_exact_graph (test_blocksworld_repair_v2.RepairV2Tests.test_semantic_closure_matches_small_exact_graph) ... ok
+test_suffix_cache_reuses_exact_solver_call (test_blocksworld_repair_v2.RepairV2Tests.test_suffix_cache_reuses_exact_solver_call) ... ok
+test_timeout_never_enters_exact_cache (test_blocksworld_repair_v2.RepairV2Tests.test_timeout_never_enters_exact_cache) ... ok
+test_v2_loader_and_largest_size_gradients (test_blocksworld_repair_v2.RepairV2Tests.test_v2_loader_and_largest_size_gradients) ... /home/samin/Kev-planning/planning_dataset/potential_v2_data.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='blocksworld-repair-v2/small/train.jsonl' mode='r' encoding='UTF-8'>
+  result=[validate_record(json.loads(line),split) for line in path.open()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/samin/Kev-planning/planning_dataset/potential_v2_data.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='blocksworld-repair-v2/small/validation.jsonl' mode='r' encoding='UTF-8'>
+  result=[validate_record(json.loads(line),split) for line in path.open()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.771s
+
+OK

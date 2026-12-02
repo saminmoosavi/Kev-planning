@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "independent_problem_trials": 180,
+  "optimizer_updates": 360000,
+  "curve_records": 14580,
+  "state_predictions": 5112,
+  "zero_initialization_seed_repetitions_identical": true,
+  "protected_manifests_equal": true,
+  "focused_unit_tests_passed": 5
+}

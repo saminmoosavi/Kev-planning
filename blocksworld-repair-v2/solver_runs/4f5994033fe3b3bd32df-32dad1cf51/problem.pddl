@@ -1,0 +1,1 @@
+(define (problem 4f5994033fe3b3bd32df-32dad1cf51) (:domain blocks) (:objects b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 - block) (:init (clear b0) (clear b3) (clear b5) (clear b8) (holding b4) (on b0 b1) (on b1 b7) (on b3 b6) (on b7 b9) (on b9 b2) (ontable b2) (ontable b5) (ontable b6) (ontable b8)) (:goal (and (clear b4) (clear b5) (ontable b4))))

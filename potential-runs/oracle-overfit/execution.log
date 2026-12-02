@@ -1,0 +1,59 @@
+{"phase": "preflight", "problems": 10, "states": 284, "server_problem_ids_verified": false, "exact_labels_verified": true}
+{"phase": "problem", "problem_id": "bw-0138babd2c4a39bad0f5", "clipped_optimal": true, "primary_loss": 0.6666666666666666, "tightness": 0.9444444444444439, "lp_seconds": 0.002045002999693679, "clipped_seconds": 0.0061768780001330015}
+{"phase": "problem", "problem_id": "bw-08abcf602a773c8a5d4b", "clipped_optimal": true, "primary_loss": 9.7531893736416e-30, "tightness": 0.9999999999999993, "lp_seconds": 0.0015814110001883819, "clipped_seconds": 0.007431907999944087}
+{"phase": "problem", "problem_id": "bw-006d890b965202fcce0c", "clipped_optimal": true, "primary_loss": 2.7200000000000033, "tightness": 0.8359213250517594, "lp_seconds": 0.0017027489998326928, "clipped_seconds": 0.009922149999965768}
+{"phase": "problem", "problem_id": "bw-02d3bfbc5c763bba241e", "clipped_optimal": true, "primary_loss": 1.0909090909090955, "tightness": 0.9545454545454539, "lp_seconds": 0.0017000580000967602, "clipped_seconds": 0.008840376000080141}
+{"phase": "problem", "problem_id": "bw-027762564c66cdebbd3e", "clipped_optimal": true, "primary_loss": 1.28, "tightness": 0.9662222222222221, "lp_seconds": 0.0019603040000220062, "clipped_seconds": 0.011180216999946424}
+{"phase": "problem", "problem_id": "bw-00e800610c673369eeca", "clipped_optimal": true, "primary_loss": 1.5084055079504725e-28, "tightness": 0.9999999999999979, "lp_seconds": 0.0020187729996905546, "clipped_seconds": 0.015465003999906912}
+{"phase": "problem", "problem_id": "bw-02f5c2e53514751ec164", "clipped_optimal": true, "primary_loss": 16.576271186440678, "tightness": 0.5093117895749475, "lp_seconds": 0.0022007970001141075, "clipped_seconds": 10.755263610999918}
+{"phase": "problem", "problem_id": "bw-0066b7da59bba6c944ec", "clipped_optimal": true, "primary_loss": 4.30000000000002, "tightness": 0.9080971805971796, "lp_seconds": 0.001982093000151508, "clipped_seconds": 0.015518150999923819}
+{"phase": "problem", "problem_id": "bw-01cb504f2122e8302996", "clipped_optimal": true, "primary_loss": 3.1554436208840474e-31, "tightness": 0.9999999999999998, "lp_seconds": 0.0016307279997818114, "clipped_seconds": 0.005579097999998339}
+{"phase": "problem", "problem_id": "bw-0b132a8adae6b010b79f", "clipped_optimal": true, "primary_loss": 4.421052631578952, "tightness": 0.7892857142857141, "lp_seconds": 0.00139901300008205, "clipped_seconds": 0.007352583999818307}
+{
+  "phase": "summary",
+  "problems": 10,
+  "evaluated_states": 284,
+  "non_goal_states": 276,
+  "all_clipped_optima_certified": true,
+  "aggregate": {
+    "oracle": {
+      "mae": 0.8034712783499616,
+      "rmse": 1.2889246396286267,
+      "tightness": 0.8907828130721718,
+      "zero_non_goal_frequency": 0.003508771929824561,
+      "admissibility_violations": 0,
+      "primary_loss": 3.105489957559542,
+      "auxiliary_loss": 3.2118658900215005,
+      "total_loss": 3.4266765465616915,
+      "consistency_violations": 0,
+      "consistency_edges": 764,
+      "goal_state_violations": 0
+    },
+    "lp_raw": {
+      "mae": 0.8034712783499616,
+      "rmse": 1.2889246396286267,
+      "tightness": 0.8907828130721718,
+      "zero_non_goal_frequency": 0.003508771929824561,
+      "admissibility_violations": 0,
+      "primary_loss": 3.105489957559542,
+      "auxiliary_loss": 3.2118658900215005,
+      "total_loss": 3.4266765465616915,
+      "consistency_violations": 0,
+      "consistency_edges": 764,
+      "goal_state_violations": 0
+    },
+    "clipped_oracle": {
+      "mae": 0.8034712783510514,
+      "rmse": 1.2889246396296992,
+      "tightness": 0.8907828130720302,
+      "zero_non_goal_frequency": 0.003508771929824561,
+      "admissibility_violations": 0,
+      "primary_loss": 3.10548995756813,
+      "auxiliary_loss": 3.21186589003039,
+      "total_loss": 3.4266765465711693,
+      "consistency_violations": 0,
+      "consistency_edges": 764,
+      "goal_state_violations": 0
+    }
+  }
+}

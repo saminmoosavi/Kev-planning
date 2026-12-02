@@ -101,7 +101,7 @@ Inspect `metrics.jsonl`, `training_problem_ids.json`, `config.json`, `best/` and
 
 Actual KEV loading, strict context fit, BF16/hybrid kernel execution, continued adapter training, GPU memory use, runtime, checkpoint export/reload, and learning improvements are unverified locally. The unchanged KEV training forward may repeat the PDDL prefix for every predicate question on hybrid backbones and retains all question graphs for a problem. One problem per microstep plus checkpointing reduces memory pressure but does not establish H100 fit. Experiment A measures only the first training problem; exercise representative six-block problems before the pilot if memory is close to the device limit. The wrapper sets train.max_state=2048 and uses KEV training_context to raise the row budget alongside it (max_branch=2688). Strict encoding raises on overflow rather than truncating the domain or dropping predicates. This explicitly overrides KEV’s default 384-token state limit, which is too small for the PDDL prompt.
 
-Initial support is one GPU/process. The model wrapper and equal-problem objective are separable for future distributed sampling and reduction, but DDP/FSDP execution is not implemented; WORLD_SIZE greater than one fails explicitly. No production multi-GPU compatibility claim is made. Server environment installation and all five actual KEV experiments remain to be run by the user. No actual KEV training was started locally.
+The original trainer remains one GPU/process and rejects WORLD_SIZE greater than one. A separate four-GPU trainer is now available for pilot/full runs; see the next section. Four-process CPU tests pass, while actual H100/NCCL execution and speedup remain server checks. No actual KEV training was started locally.
 
 ## Resume the overfit experiment with reduced evaluation overhead
 
@@ -124,3 +124,95 @@ The resumed optimizer retains its moments; OneCycleLR is intentionally replanned
 `train_epoch` logs `training_seconds`; `overfit_evaluation` logs `evaluation_seconds` and `evaluation_problems=10`; `checkpoint` logs `checkpoint_seconds`. Overfit best/last are written at epochs divisible by ten and completion, including early termination. The final comparison reuses the final evaluation and marks it `reused_final_evaluation=true`. Best is selected only among checkpointed epochs, so an improvement at epoch five alone does not trigger a save.
 
 Local mock tests verify the exact problem IDs, evaluation epochs 5/10/completion, checkpoint epochs 10/completion, ten optimizer updates per epoch, separate timing fields and migration from an old accumulation-eight checkpoint. Actual H100 resume remains to be verified on the server.
+
+## Four GPU pilot and full training
+
+`train_potential_distributed.py` is a separate torchrun entry point. The overfit trainer and its checkpoint/config files are unchanged. `planning_dataset/distributed_potential.py` implements explicit trainable-gradient synchronization using PyTorch distributed collectives. Each process sets its own CUDA device and uses NCCL; local mock tests use Gloo. These follow [PyTorch's distributed communication APIs](https://docs.pytorch.org/docs/2.8/distributed.html). There is no DDP or FSDP wrapper and no model sharding. Each H100 must hold a full frozen backbone plus its trainable adapter/head and activations.
+
+The effective update batch remains `train.batch * train.accum`, globally across all ranks. With the supplied batch=1 and accum=8, every update contains eight distinct problems, two per GPU. Each problem loss is divided by the actual global group size; gradients are SUM-reduced exactly once per update before global-norm clipping and AdamW. Parameters unused everywhere keep grad=None so AdamW does not decay them. Only trainable tensors are communicated in bounded-size buckets. The frozen backbone, constraint mathematics, predicate ordering, expected-score readout and loss are unchanged. Each GPU still processes its assigned problems sequentially; parallelism is across GPUs rather than padded problem batching.
+
+A single deterministic shuffled global problem order is partitioned by rank inside each update. Uneven final groups do not repeat or discard problems; idle ranks contribute zeros only for parameters used by another rank. All replicas take the same optimizer/scheduler steps. Consequently this preserves the same equal-problem objective and update count as single-GPU training. Rank-specific dropout randomness can make actual KEV trajectories differ from the single-GPU trajectory.
+
+Validation is sharded without padding: four GPUs each evaluate 25 of the original 100 validation problems. Macro metrics and violation/edge counts retain the single-GPU definitions. Rank 0 alone logs and saves checkpoints. `gpu_memory_by_rank` reports each GPU separately; training-step/epoch and validation times use the slowest rank. No throughput guarantee or numeric H100 memory estimate has been established. Object collectives for small metrics/RNG records, synchronization, model-loading contention, checkpoint I/O and uneven problem lengths can limit speedup. Frozen base weights are not summed across devices to create pooled memory.
+
+### Transfer and prepare
+
+The incremental archive is `deployment/four-gpu-update.tar.gz`. It contains the new distributed trainer/helpers, context-compatible potential wrapper, four-GPU configs, config generator, tests, reports and this runbook. It excludes pretrained weights, datasets and saved training checkpoints. The existing deployment directory must already contain the initial source and train/validation data. Wait for the old overfit run to finish or stop it safely before launching work on all four GPUs; these launch commands need exclusive access to those devices.
+
+```bash
+# Local machine
+cd /home/samin/Kev-planning
+rsync -avP deployment/four-gpu-update.tar.gz USER@H100_HOST:~/four-gpu-update.tar.gz
+
+# H100 server
+cd ~/kev-potential-integration
+tar -xzf ~/four-gpu-update.tar.gz
+sha256sum -c SHA256SUMS.four-gpu-update
+~/kev/.venv/bin/python -m experiments.prepare_four_gpu_configs
+```
+
+The generator reads the original pretrained checkpoint path from `configs/potential/integration.yaml` and preserves the pilot/full data and training settings. It creates new `*-server.yaml` files without overwriting source configs. To select another pretrained checkpoint, pass `--init-from /absolute/path/to/checkpoint`. If generated configs already exist, inspect them or explicitly use `--force` to regenerate. This does not read overfit weights or launch training. No additional Python dependencies beyond the working KEV PyTorch environment are needed; CUDA PyTorch must have NCCL support.
+
+### Smoke test before training
+
+```bash
+cd ~/kev-potential-integration
+export CUDA_VISIBLE_DEVICES=0,1,2,3
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+~/kev/.venv/bin/python -m torch.distributed.run --standalone --nproc_per_node=4 \
+  train_potential_distributed.py --config configs/potential/distributed-smoke-server.yaml --smoke
+```
+
+The smoke test performs exactly one global optimizer update with weight decay disabled and writes `potential-runs/distributed-smoke/distributed-smoke.json`. It saves no model checkpoint. Acceptance requires `acceptance_passed=true`, `world_size=4`, `replicas_equal=true`, finite positive LoRA and head gradient-group norms, positive update counts in both groups, and zero empirical constraint violations. It reports per-rank GPU memory and synchronized training-step time. The initial global batch is selected deterministically from the balanced pilot subset; it is not a comprehensive H100 memory stress test for every possible six-block problem.
+
+### Measure actual speedup
+
+The config generator also creates matched one-epoch benchmarks using the 100 pilot training and 100 validation problems with the same global update size and learning-rate schedule. Run them sequentially, outside any active training process:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 ~/kev/.venv/bin/python finetune_potential_local.py \
+  --config configs/potential/benchmark-1gpu-server.yaml
+CUDA_VISIBLE_DEVICES=0,1,2,3 ~/kev/.venv/bin/python -m torch.distributed.run \
+  --standalone --nproc_per_node=4 train_potential_distributed.py \
+  --config configs/potential/benchmark-4gpu-server.yaml
+```
+
+Compare `train_epoch.training_seconds` in `potential-runs/benchmark-1gpu/metrics.jsonl` and `potential-runs/benchmark-4gpu/metrics.jsonl`: speedup is single-GPU time divided by four-GPU time. Compare `evaluation_seconds` separately, or divide the sums of training and evaluation times to estimate combined compute speedup. These exclude initialization and checkpoint I/O; include wall time if those matter for the run. First-epoch timing includes kernel warmup. Inspect per-rank memory and variation across a longer pilot before expecting a stable 2x gain.
+
+### Pilot and full commands
+
+Start the pilot from the original pretrained checkpoint, not the overfit checkpoint:
+
+```bash
+export CUDA_VISIBLE_DEVICES=0,1,2,3
+~/kev/.venv/bin/python -m torch.distributed.run --standalone --nproc_per_node=4 \
+  train_potential_distributed.py --config configs/potential/pilot-4gpu-server.yaml
+```
+
+Review validation against the pretrained baseline before full training. The prepared full command is:
+
+```bash
+~/kev/.venv/bin/python -m torch.distributed.run --standalone --nproc_per_node=4 \
+  train_potential_distributed.py --config configs/potential/full-4gpu-server.yaml
+```
+
+New output paths are `potential-runs/pilot-4gpu` and `potential-runs/full-4gpu`. Existing overfit outputs are not touched. Only rank 0 writes `best/` and `last/`, every epoch as in the single-GPU pilot/full trainer. Each checkpoint includes `distributed.pt` holding rank-specific RNG states and world-size/config metadata in addition to the normal adapter/head/training files. Resume at an epoch boundary using the same configuration and four processes:
+
+```bash
+~/kev/.venv/bin/python -m torch.distributed.run --standalone --nproc_per_node=4 \
+  train_potential_distributed.py --config configs/potential/pilot-4gpu-server.yaml \
+  --resume potential-runs/pilot-4gpu/last
+```
+
+Existing single-GPU training.pt files are deliberately not accepted as distributed resume checkpoints. Changing world size/config also fails explicitly. To start a new run from a compatible adapter, use it as initialization, which starts a new optimizer/schedule rather than claiming exact resume. Each rank must see the same files. This initial implementation supports one host; multi-node operation and automatic recovery are not verified.
+
+### Local distributed verification
+
+`potential-runs/distributed-verification.txt` records two successful tests that launch four actual CPU processes, including multiple end-to-end runs. Coverage includes serial-reference gradient/update equivalence for groups of sizes 8, 5 and 1; ranks with no local problems; unused-parameter semantics; replica equality; duplicate-free partitioning; validation aggregation; rank-0 checkpointing; identical next-epoch model/scheduler/progress after distributed resume; and a one-update smoke run that creates no checkpoint. `potential-runs/distributed-single-gpu-regression.txt` records the unchanged twelve potential-training and eight constraint tests passing. Config-generation checks also verify preservation of server-specific pretrained paths. Local PyTorch is 2.15 CPU; the server's CUDA 2.8/NCCL and actual KEV remain unverified.
+
+```bash
+OMP_NUM_THREADS=1 .venv-oracle/bin/python -m unittest discover -s tests -p test_distributed_potential.py -v
+```
+
+Local process tests require permission to open loopback sockets. The restricted sandbox blocks them; verification was performed with local socket access outside that sandbox. No model weights were downloaded and no actual KEV training was run locally.

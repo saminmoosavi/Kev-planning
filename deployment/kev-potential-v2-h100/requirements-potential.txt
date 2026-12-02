@@ -1,0 +1,5 @@
+# Local mocks need only requirements-constraints.txt; JSON-formatted YAML needs no parser.
+-r requirements-constraints.txt
+PyYAML>=6,<7
+# Actual integration additionally requires the adjacent KEV checkout and its dependencies.
+# Optional logging: pip install wandb

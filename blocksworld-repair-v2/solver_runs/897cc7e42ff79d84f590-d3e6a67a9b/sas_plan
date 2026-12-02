@@ -1,0 +1,7 @@
+(pick-up b4)
+(stack b4 b7)
+(pick-up b6)
+(stack b6 b5)
+(pick-up b9)
+(stack b9 b2)
+; cost = 6 (unit cost)

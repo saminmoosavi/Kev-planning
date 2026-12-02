@@ -1,0 +1,7 @@
+test_four_rank_matches_serial_and_handles_empty_ranks (test_distributed_potential.DistributedPotentialTests.test_four_rank_matches_serial_and_handles_empty_ranks) ... ok
+test_four_rank_trainer_checkpoint_resume_and_smoke (test_distributed_potential.DistributedPotentialTests.test_four_rank_trainer_checkpoint_resume_and_smoke) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 15.615s
+
+OK

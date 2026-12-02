@@ -1,0 +1,12 @@
+train_potential_distributed.py
+planning_dataset/distributed_potential.py
+planning_dataset/potential_training.py
+configs/potential/pilot-4gpu.yaml
+configs/potential/full-4gpu.yaml
+configs/potential/distributed-smoke.yaml
+experiments/prepare_four_gpu_configs.py
+experiments/test_distributed_potential.py
+tests/test_distributed_potential.py
+potential-runs/distributed-verification.txt
+potential-runs/distributed-single-gpu-regression.txt
+POTENTIAL_TRAINING.md

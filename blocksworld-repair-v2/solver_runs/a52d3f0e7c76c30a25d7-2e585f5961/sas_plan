@@ -1,0 +1,5 @@
+(pick-up b4)
+(stack b4 b0)
+(unstack b5 b2)
+(stack b5 b1)
+; cost = 4 (unit cost)

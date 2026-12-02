@@ -1,0 +1,27 @@
+{
+  "init_from": "jaredpalmer/kev-4b",
+  "mode": "lora",
+  "data": "blocksworld-repair-v1",
+  "train_problems": 100,
+  "output": "potential-runs/pilot-4gpu",
+  "train": {
+    "epochs": 10,
+    "lr": 2e-05,
+    "batch": 1,
+    "accum": 8,
+    "checkpointing": true,
+    "weight_decay": 0.01,
+    "auxiliary_loss_weight": 0.1,
+    "gradient_clip": 1.0,
+    "patience": 3,
+    "seed": 0,
+    "max_state": 2048
+  },
+  "wandb": {
+    "enabled": false
+  },
+  "experiment": "pilot",
+  "distributed": {
+    "world_size": 4
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "counts_by_split_and_size": {
+    "train": {
+      "3": 200,
+      "4": 200,
+      "5": 200,
+      "6": 200,
+      "8": 200,
+      "10": 200
+    },
+    "validation": {
+      "3": 25,
+      "4": 25,
+      "5": 25,
+      "6": 25,
+      "8": 25,
+      "10": 25
+    },
+    "test": {
+      "3": 25,
+      "4": 25,
+      "5": 25,
+      "6": 25,
+      "8": 25,
+      "10": 25
+    }
+  },
+  "original_split_bytes_preserved": {
+    "train": true,
+    "validation": true,
+    "test": true
+  },
+  "diversity": {
+    "8": {
+      "problems": 250,
+      "states": 12500,
+      "complete_goals": 125,
+      "partial_goals": 125,
+      "min_optimal_cost": 1,
+      "max_optimal_cost": 26,
+      "initial_tower_counts": {
+        "1": 70,
+        "2": 55,
+        "3": 52,
+        "4": 39,
+        "7": 14,
+        "8": 20
+      },
+      "min_off_every_optimal_states": 16,
+      "suffix_labels": 10746
+    },
+    "10": {
+      "problems": 250,
+      "states": 12500,
+      "complete_goals": 125,
+      "partial_goals": 125,
+      "min_optimal_cost": 2,
+      "max_optimal_cost": 35,
+      "initial_tower_counts": {
+        "1": 65,
+        "2": 50,
+        "3": 49,
+        "4": 4,
+        "5": 42,
+        "9": 5,
+        "10": 35
+      },
+      "min_off_every_optimal_states": 16,
+      "suffix_labels": 11122
+    }
+  },
+  "new_problem_ids_unique": true,
+  "semantic_closures_independently_recomputed": true,
+  "cross_split_exact_state_goal_leakage": 0,
+  "cross_split_renaming_equivalent_state_goal_leakage": 0,
+  "cross_split_logically_equivalent_state_goal_leakage": 0,
+  "original_large_evaluation_goal_types_excluded": true,
+  "full_state_space_enumerated": false,
+  "old_loader_unchanged": true,
+  "four_gpu_h100_fit_verified": false
+}

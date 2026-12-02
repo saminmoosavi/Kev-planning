@@ -1,0 +1,27 @@
+{
+  "init_from": "jaredpalmer/kev-4b",
+  "mode": "lora",
+  "data": "blocksworld-repair-v2",
+  "train_problems": 1200,
+  "output": "potential-runs/v2-four-gpu-smoke",
+  "train": {
+    "epochs": 10,
+    "lr": 2e-05,
+    "batch": 1,
+    "accum": 8,
+    "checkpointing": true,
+    "weight_decay": 0.01,
+    "auxiliary_loss_weight": 0.1,
+    "gradient_clip": 1.0,
+    "patience": 3,
+    "seed": 3,
+    "max_state": 4096
+  },
+  "wandb": {
+    "enabled": false
+  },
+  "experiment": "distributed-smoke",
+  "distributed": {
+    "world_size": 4
+  }
+}
