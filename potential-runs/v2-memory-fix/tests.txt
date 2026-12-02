@@ -1,0 +1,10 @@
+test_checkpoint_preserves_dropout_rng_and_gradients (test_chunked_potential.ChunkedPotentialTests.test_checkpoint_preserves_dropout_rng_and_gradients) ... ok
+test_full_loss_gradients_and_update_match_unchunked (test_chunked_potential.ChunkedPotentialTests.test_full_loss_gradients_and_update_match_unchunked) ... ok
+test_saved_activation_references_are_reduced (test_chunked_potential.ChunkedPotentialTests.test_saved_activation_references_are_reduced) ... ok
+test_split_keeps_prefix_order_positions_and_option_pointers (test_chunked_potential.ChunkedPotentialTests.test_split_keeps_prefix_order_positions_and_option_pointers) ... ok
+test_wrapper_keeps_state_keys_and_uses_no_inference_api (test_chunked_potential.ChunkedPotentialTests.test_wrapper_keeps_state_keys_and_uses_no_inference_api) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.613s
+
+OK
